@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고운길 · 국내여행 꿀팁 모음</title>
+<meta name="description" content="대한민국 국내여행 꿀팁, 대표 여행지 사진, 경비 나누기·유류비 계산, 출발 체크리스트를 한곳에 모았어요. 로그인 없이 무료.">
+<style>
+  :root { --bg:#0e1013; --bg2:#15181d; --card:#1a1e24; --line:#2b313a; --gold:#c9a45c; --gold2:#e6cb8f; --ivory:#f3ecdc; --mut:#9aa1ad; --jade:#5fae9a; --wine:#b45b5b;
+    --serif:"Nanum Myeongjo","Noto Serif KR","Batang","Times New Roman",serif; --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden] { display:none !important; }
+  html, body { margin:0; }
+  body { background:#07080a; color:var(--ivory); font-family:var(--sans); line-height:1.55; padding-bottom:86px; }
+  .wrap { max-width:480px; margin:0 auto; min-height:100vh; background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%); position:relative; box-shadow:0 0 40px rgba(0,0,0,.6); }
+  /* hero */
+  .hero { position:relative; overflow:hidden; }
+  .hero svg { display:block; width:100%; height:auto; }
+  .star { animation:tw 4s ease-in-out infinite; } .star:nth-child(2n) { animation-delay:-1.4s; } .star:nth-child(3n) { animation-delay:-2.6s; }
+  @keyframes tw { 0%,100% { opacity:.25 } 50% { opacity:1 } }
+  .brand { text-align:center; padding:6px 20px 18px; margin-top:-8px; position:relative; }
+  .brand .en { font-size:.68rem; letter-spacing:.42em; color:var(--gold); }
+  .brand h1 { margin:6px 0 2px; font-family:var(--serif); font-weight:800; font-size:2.1rem; letter-spacing:.32em; padding-left:.32em; color:var(--gold2); }
+  .brand .rule { width:64px; height:1px; margin:10px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  .brand p { margin:0; font-size:.86rem; color:#cfc7b4; font-family:var(--serif); }
+  .prog { margin:14px auto 0; max-width:240px; }
+  .bar { height:3px; background:#2a2f37; border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--gold2)); transition:width .5s; }
+  .prog span { display:block; margin-top:6px; font-size:.72rem; color:var(--mut); letter-spacing:.08em; }
+  .pad { padding:6px 16px 22px; }
+  h2.h { margin:8px 2px 12px; font-family:var(--serif); font-size:1.2rem; font-weight:800; color:var(--gold2); letter-spacing:.06em; display:flex; align-items:center; gap:10px; }
+  h2.h::after { content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--gold),transparent); opacity:.5; }
+  .sub { margin:-4px 2px 14px; font-size:.78rem; color:var(--mut); }
+  /* controls */
+  .search { width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:4px; background:var(--card); color:var(--ivory); font:inherit; font-size:.92rem; margin-bottom:12px; }
+  .search::placeholder { color:#6d7480; } .search:focus, .in:focus { outline:1px solid var(--gold); border-color:var(--gold); }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 12px; scrollbar-width:none; } .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; padding:8px 14px; border-radius:2px; border:1px solid var(--line); background:transparent; color:#bdb6a5; font:inherit; font-size:.82rem; cursor:pointer; letter-spacing:.02em; }
+  .chip.on { border-color:var(--gold); color:#16130b; background:linear-gradient(135deg,var(--gold2),var(--gold)); font-weight:700; }
+  /* tip */
+  details.tip { background:var(--card); border:1px solid var(--line); border-radius:4px; margin:0 0 10px; position:relative; }
+  details.tip[open] { border-color:#4a4130; }
+  details.tip summary { list-style:none; cursor:pointer; padding:14px 46px 14px 16px; }
+  details.tip summary::-webkit-details-marker { display:none; }
+  .ct { font-size:.7rem; letter-spacing:.14em; color:var(--gold); }
+  .tt { font-family:var(--serif); font-weight:800; font-size:1.02rem; margin:3px 0 2px; color:var(--ivory); }
+  .ss { font-size:.82rem; color:var(--mut); }
+  .fav { position:absolute; right:6px; top:8px; width:38px; height:38px; border:0; background:none; font-size:1.2rem; cursor:pointer; color:#555c68; }
+  .fav.on { color:var(--gold2); }
+  .body { padding:2px 18px 16px; font-size:.9rem; color:#ddd6c5; border-top:1px solid var(--line); margin:0 16px; padding-left:0; padding-right:0; }
+  .body ul { margin:10px 0 12px; padding-left:18px; } .body li { margin:5px 0; } .body li::marker { color:var(--gold); }
+  .stampbtn { padding:8px 16px; border:1px solid var(--gold); background:transparent; color:var(--gold2); font:inherit; font-size:.82rem; cursor:pointer; border-radius:2px; letter-spacing:.04em; }
+  .stampbtn.done { background:var(--gold); color:#16130b; font-weight:700; }
+  .seal { position:absolute; right:48px; top:12px; padding:2px 7px; border:1.5px solid var(--wine); color:var(--wine); font-family:var(--serif); font-weight:800; font-size:.7rem; letter-spacing:.1em; transform:rotate(-8deg); opacity:.9; pointer-events:none; }
+  .empty { text-align:center; color:var(--mut); padding:30px 8px; font-size:.9rem; }
+  /* cards & tools */
+  .card { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:16px; margin-bottom:14px; }
+  .card h3 { margin:0 0 3px; font-family:var(--serif); font-size:1.02rem; color:var(--gold2); } .card p.sm { margin:0 0 12px; font-size:.78rem; color:var(--mut); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  label.f { display:block; font-size:.72rem; color:var(--mut); margin:4px 0 4px; letter-spacing:.04em; }
+  .in { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:3px; background:#101318; color:var(--ivory); font:inherit; font-size:.92rem; }
+  select.in option { background:#101318; }
+  .res { margin-top:12px; padding:14px; border:1px solid #4a4130; border-radius:3px; background:rgba(201,164,92,.07); font-size:.88rem; color:#e8dfc9; }
+  .res b { color:var(--gold2); } .big { font-family:var(--serif); font-size:1.5rem; font-weight:800; color:var(--gold2); margin:2px 0; }
+  table.tm { width:100%; border-collapse:collapse; font-size:.86rem; } table.tm td { padding:9px 4px; border-bottom:1px solid var(--line); } table.tm td:last-child { text-align:right; color:var(--gold2); }
+  /* checklist */
+  .grp h4 { margin:18px 2px 8px; font-family:var(--serif); font-size:.98rem; color:var(--gold2); letter-spacing:.04em; }
+  label.ck { display:flex; gap:12px; align-items:flex-start; padding:12px 14px; margin-bottom:6px; background:var(--card); border:1px solid var(--line); border-radius:3px; font-size:.9rem; cursor:pointer; }
+  label.ck input { width:19px; height:19px; margin-top:2px; accent-color:var(--gold); flex:none; }
+  label.ck.done span { text-decoration:line-through; color:#6d7480; }
+  button.ghost { padding:9px 16px; border:1px solid var(--line); background:transparent; color:var(--mut); font:inherit; font-size:.8rem; cursor:pointer; border-radius:2px; }
+  /* destinations */
+  .dest { background:var(--card); border:1px solid var(--line); margin-bottom:18px; border-radius:4px; overflow:hidden; }
+  .ph { position:relative; aspect-ratio:4/3; background:linear-gradient(135deg,#1d222a,#12151a); }
+  .ph::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(14,16,19,.85) 100%); pointer-events:none; }
+  .ph img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ph .nophoto { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mut); font-size:.82rem; }
+  .ph .reg { position:absolute; left:12px; top:12px; z-index:2; padding:4px 11px; border:1px solid var(--gold); background:rgba(14,16,19,.7); color:var(--gold2); font-size:.74rem; letter-spacing:.14em; }
+  .dc { padding:14px 16px 14px; } .dc h3 { margin:0; font-family:var(--serif); font-size:1.12rem; color:var(--ivory); } .dc p { margin:6px 0 8px; font-size:.86rem; color:#cfc8b6; }
+  .best { font-size:.78rem; color:var(--gold2); } .best b { color:var(--gold); font-weight:600; letter-spacing:.06em; margin-right:6px; }
+  .cr { font-size:.66rem; color:#707784; line-height:1.4; margin-top:10px; } .cr a { color:#8a93a1; }
+  .link { color:var(--gold2); }
+  footer { padding:8px 20px 26px; font-size:.72rem; color:#7b8290; text-align:center; line-height:1.7; }
+  /* nav */
+  nav.bn { position:fixed; left:0; right:0; bottom:0; z-index:10; display:flex; max-width:480px; margin:0 auto; background:rgba(14,16,19,.96); backdrop-filter:blur(6px); border-top:1px solid #3a3426; padding-bottom:env(safe-area-inset-bottom); }
+  nav.bn button { flex:1; padding:10px 2px 9px; border:0; background:none; font:inherit; font-size:.68rem; letter-spacing:.06em; color:#7d8491; cursor:pointer; position:relative; }
+  nav.bn button span { display:block; font-size:1.2rem; line-height:1.15; filter:grayscale(1) brightness(1.1); }
+  nav.bn button.on { color:var(--gold2); } nav.bn button.on span { filter:none; }
+  nav.bn button.on::before { content:""; position:absolute; top:-1px; left:30%; right:30%; height:2px; background:var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .star { animation:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <svg viewBox="0 0 360 170" role="img" aria-label="달빛 아래 산과 한옥 지붕">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0c10"/><stop offset="1" stop-color="#1b2130"/></linearGradient>
+        <radialGradient id="mg"><stop offset="0" stop-color="#f6e7bd"/><stop offset="1" stop-color="#c9a45c"/></radialGradient>
+      </defs>
+      <rect width="360" height="170" fill="url(#g1)"/>
+      <g fill="#fff"><circle class="star" cx="30" cy="22" r="1"/><circle class="star" cx="76" cy="46" r="1.2"/><circle class="star" cx="130" cy="18" r="1"/><circle class="star" cx="205" cy="38" r="1.1"/><circle class="star" cx="250" cy="16" r="1"/><circle class="star" cx="330" cy="50" r="1.2"/><circle class="star" cx="160" cy="58" r=".9"/><circle class="star" cx="52" cy="78" r=".9"/></g>
+      <circle cx="270" cy="52" r="34" fill="#c9a45c" opacity=".12"/><circle cx="270" cy="52" r="20" fill="url(#mg)"/>
+      <path d="M0 128 L34 104 L64 120 L104 86 L148 118 L190 96 L236 122 L282 92 L322 118 L360 100 L360 170 L0 170Z" fill="#171d29"/>
+      <path d="M0 146 L48 124 L92 142 L150 118 L210 144 L268 122 L318 142 L360 128 L360 170 L0 170Z" fill="#10141c"/>
+      <!-- 한옥 지붕 -->
+      <g transform="translate(92 100)">
+        <path d="M-6 34 Q 38 18 90 22 Q 142 18 186 34 L 178 38 Q 140 28 90 30 Q 40 28 -2 38Z" fill="#06070a" stroke="#c9a45c" stroke-width=".8"/>
+        <path d="M14 34 L 166 34 L 160 56 L 20 56Z" fill="#0b0d11" stroke="#c9a45c" stroke-width=".6" opacity=".95"/>
+        <g stroke="#c9a45c" stroke-width=".6" opacity=".7"><path d="M44 34 V56 M72 34 V56 M100 34 V56 M128 34 V56"/><path d="M20 44 H160"/></g>
+        <rect x="46" y="38" width="22" height="18" fill="#d9b86a" opacity=".22"/><rect x="104" y="38" width="22" height="18" fill="#d9b86a" opacity=".22"/>
+      </g>
+      <path d="M0 170 L0 156 L360 156 L360 170Z" fill="#07080a"/>
+    </svg>
+    <div class="brand">
+      <div class="en">KOREA · TRAVEL GUIDE</div>
+      <h1>고운길</h1>
+      <div class="rule"></div>
+      <p>우리나라 곳곳, 아름다운 길을 위한 여행 안내</p>
+      <div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">읽은 꿀팁 0 / 0</span></div>
+    </div>
+  </header>
+
+  <section id="v-tips" class="pad">
+    <input class="search" id="q" type="search" placeholder="꿀팁 검색  (예: KTX, 렌터카, 한옥, 제주)">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="v-dest" class="pad" hidden>
+    <h2 class="h">대표 여행지</h2>
+    <p class="sub">사진은 위키미디어 커먼즈의 자유 이용 사진이에요. 작가와 라이선스를 사진 아래에 표시했어요.</p>
+    <div id="destList"></div>
+  </section>
+
+  <section id="v-tools" class="pad" hidden>
+    <h2 class="h">여행 도구</h2>
+    <div class="card">
+      <h3>여행 경비 나누기</h3><p class="sm">총 경비를 인원수로 나눠 1인당 금액을 계산해요.</p>
+      <div class="row2">
+        <div><label class="f">인원 (명)</label><input class="in" id="np" type="number" inputmode="numeric" value="2" min="1"></div>
+        <div><label class="f">숙박비 합계 (원)</label><input class="in" id="c1" type="number" inputmode="numeric" placeholder="예: 180000"></div>
+        <div><label class="f">교통비 합계 (원)</label><input class="in" id="c2" type="number" inputmode="numeric" placeholder="예: 90000"></div>
+        <div><label class="f">식비 합계 (원)</label><input class="in" id="c3" type="number" inputmode="numeric" placeholder="예: 120000"></div>
+        <div style="grid-column:1/-1"><label class="f">기타 (입장료·간식 등, 원)</label><input class="in" id="c4" type="number" inputmode="numeric" placeholder="예: 40000"></div>
+      </div>
+      <div class="res" id="splitres">금액을 입력해 보세요.</div>
+    </div>
+    <div class="card">
+      <h3>자동차 여행 비용</h3><p class="sm">거리, 연비, 유가, 통행료로 총 비용을 계산해요. 유가는 직접 입력하세요.</p>
+      <div class="row2">
+        <div><label class="f">왕복 거리 (km)</label><input class="in" id="km" type="number" inputmode="decimal" placeholder="예: 800"></div>
+        <div><label class="f">연비 (km/L)</label><input class="in" id="eff" type="number" inputmode="decimal" placeholder="예: 12"></div>
+        <div><label class="f">휘발유·경유 가격 (원/L)</label><input class="in" id="oil" type="number" inputmode="numeric" placeholder="예: 1700"></div>
+        <div><label class="f">통행료 합계 (원)</label><input class="in" id="toll" type="number" inputmode="numeric" placeholder="예: 30000"></div>
+        <div style="grid-column:1/-1"><label class="f">탑승 인원 (명)</label><input class="in" id="ride" type="number" inputmode="numeric" value="2" min="1"></div>
+      </div>
+      <div class="res" id="carres">값을 입력해 보세요.</div>
+    </div>
+    <div class="card">
+      <h3>서울에서 가는 시간 (대략)</h3><p class="sm">열차·항공 기준의 대략적인 소요 시간이에요. 노선과 시간표에 따라 달라지니 예매 전에 꼭 확인하세요.</p>
+      <table class="tm" id="tmtab"></table>
+    </div>
+  </section>
+
+  <section id="v-check" class="pad" hidden>
+    <h2 class="h">출발 체크리스트</h2>
+    <div class="card" style="padding:12px 16px"><div class="bar"><i id="cbar"></i></div><span id="ctxt" style="font-size:.78rem;color:var(--mut)"></span></div>
+    <div id="checks"></div>
+    <div style="text-align:center;margin-top:14px"><button class="ghost" id="creset">체크 초기화</button></div>
+  </section>
+
+  <section id="v-saved" class="pad" hidden>
+    <h2 class="h">저장한 꿀팁</h2>
+    <div id="savedList"></div>
+  </section>
+
+  <footer>
+    요금, 운영 시간, 예약 규정은 바뀔 수 있어요. 출발 전에 공식 안내를 꼭 확인하세요.<br>
+    한국관광공사 <a class="link" href="https://korean.visitkorea.or.kr" target="_blank" rel="noopener">대한민국 구석구석</a> · 관광 안내 <a class="link" href="tel:1330">1330</a> · 긴급 <a class="link" href="tel:119">119</a> / <a class="link" href="tel:112">112</a>
+  </footer>
+</div>
+
+<nav class="bn">
+  <button data-v="tips" class="on"><span>🏷️</span>꿀팁</button>
+  <button data-v="dest"><span>🏯</span>여행지</button>
+  <button data-v="tools"><span>🧮</span>도구</button>
+  <button data-v="check"><span>✅</span>체크리스트</button>
+  <button data-v="saved"><span>⭐</span>저장함</button>
+</nav>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[m]));
+const CATS = [["all","전체"],["move","교통"],["stay","숙소"],["money","비용·혜택"],["app","앱·통신"],["jeju","제주·섬"],["season","계절·날씨"],["safe","안전·에티켓"]];
+const CN = Object.fromEntries(CATS);
+
+const TIPS = [
+ { id:"m1", c:"move", t:"KTX·SRT는 일찍, 앱으로 예매해요", s:"연휴와 주말 좌석은 빨리 마감돼요", d:["코레일톡(KTX)과 SRT 앱으로 예매할 수 있어요. 명절과 연휴에는 예매 시작 시간에 맞춰 준비하세요.","좌석이 없으면 ‘예약 대기’나 취소표를 노려 볼 수 있어요. 출발 직전에 취소표가 나오는 경우가 있어요.","KTX와 SRT는 출발하는 역이 다를 수 있어요(예: 서울역, 수서역). 역 이름을 꼭 확인하세요."] },
+ { id:"m2", c:"move", t:"기차 할인 상품을 확인해요", s:"청소년·경로·일부 패스 상품이 있어요", d:["코레일은 연령이나 기간에 따라 할인 상품과 여행 패스를 운영해요. 조건과 판매 기간은 수시로 바뀌니 앱에서 최신 내용을 확인하세요.","여러 도시를 도는 일정이라면 정해진 기간 동안 쓰는 패스가 유리한지 계산해 보세요.","환불 규정은 출발 시각에 가까울수록 수수료가 커져요."] },
+ { id:"m3", c:"move", t:"고속·시외버스는 심야와 우등이 편해요", s:"좌석이 넓고 도착 시간이 이른 편이에요", d:["고속버스는 ‘우등’이나 ‘프리미엄’ 좌석이 넓어서 장거리에 편해요.","버스 터미널이 여러 곳인 도시(서울 등)는 출발·도착 터미널을 꼭 확인하세요.","명절과 휴가철에는 도로가 막혀서 예정보다 훨씬 늦을 수 있어요."] },
+ { id:"m4", c:"move", t:"자동차 여행은 휴게소를 즐겨요", s:"지역 별미와 명물이 있어요", d:["휴게소마다 지역 특산 간식이 있어 여행의 재미가 돼요.","고속도로 하이패스를 쓰면 통행료 정산이 편해요. 렌터카는 하이패스 포함 여부를 확인하세요.","졸음운전은 위험해요. 2시간마다 한 번은 쉬어 가세요."] },
+ { id:"m5", c:"move", t:"교통 정체 시간을 피해요", s:"출발·복귀 시간을 앞이나 뒤로 옮겨 보세요", d:["주말 오전 하행, 일요일 오후 상행이 가장 막혀요.","내비게이션 앱의 ‘출발 시간 예측’ 기능으로 시간대별 소요 시간을 비교해 보세요.","명절과 연휴에는 새벽 출발이나 늦은 밤 복귀가 비교적 수월해요."] },
+ { id:"s1", c:"stay", t:"숙소는 위치와 취소 규정을 먼저 봐요", s:"성수기에는 무료 취소가 가능한 곳이 안전해요", d:["성수기 주말은 한 달 전에도 마감될 수 있어요. 일정이 확정되면 바로 예약하세요.","무료 취소 기한과 환불 규정을 확인하세요. 규정은 숙소마다 달라요.","관광지 한가운데보다 대중교통이 가까운 곳이 이동하기 편해요."] },
+ { id:"s2", c:"stay", t:"한옥 스테이는 이렇게 즐겨요", s:"전통 가옥의 정취와 불편함을 함께 알아 두세요", d:["온돌방은 바닥이 따뜻하지만 여름에는 더울 수 있어요. 냉방 시설을 확인하세요.","방음이 약한 편이니 밤에는 조용히 해 주세요.","조식과 다도 체험 등 숙소 프로그램이 있는지 알아 두세요."] },
+ { id:"s3", c:"stay", t:"펜션·풀빌라는 인원 추가 요금을 확인해요", s:"기준 인원을 넘으면 요금이 붙어요", d:["예약할 때 기준 인원, 최대 인원, 추가 요금을 확인하세요.","바비큐, 불멍, 수영장 이용 여부와 시간 제한을 미리 물어보세요.","침구·수건 제공 여부와 취사 도구가 있는지도 확인하면 좋아요."] },
+ { id:"s4", c:"stay", t:"체크인·체크아웃 시간을 지켜요", s:"짐 보관 서비스가 있는지 알아 두세요", d:["보통 오후에 체크인, 오전에 체크아웃이에요. 숙소마다 달라서 예약 확인서에서 확인하세요.","일찍 도착하면 짐만 맡길 수 있는 곳이 많아요.","늦게 도착하면 미리 연락해 두세요. 무인 체크인은 안내 문자를 꼭 확인하세요."] },
+ { id:"$1", c:"money", t:"지역 상품권과 지역 혜택을 알아봐요", s:"방문 지역에서 쓸 수 있는 혜택이 있을 수 있어요", d:["지자체마다 관광객 대상 할인, 지역 화폐, 숙박·체험 쿠폰 같은 혜택을 운영하는 경우가 있어요.","조건과 기간은 자주 바뀌어요. 방문할 지역 시청이나 관광공사 사이트에서 최신 내용을 확인하세요.","한국관광공사의 ‘대한민국 구석구석’에서 지역별 정보를 볼 수 있어요."] },
+ { id:"$2", c:"money", t:"휴가 지원·복지 혜택을 확인해요", s:"직장이나 단체에서 받을 수 있는 혜택이 있어요", d:["회사 복지 포인트나 숙박 지원, 정부와 지자체의 휴가 지원 사업이 있을 수 있어요. 대상과 신청 기간은 사업마다 달라요.","카드사나 통신사 멤버십의 숙박·관광지 할인도 확인해 보세요.","입장권은 사전 예매나 제휴 할인으로 더 싸게 살 수 있는 곳이 많아요."] },
+ { id:"$3", c:"money", t:"비수기와 평일은 가격이 달라요", s:"일정이 유연하면 많이 아낄 수 있어요", d:["숙박비는 주말과 연휴, 휴가철에 많이 올라요. 평일이나 비수기로 옮기면 차이가 커요.","인기 지역은 평일에도 붐빌 수 있으니 예약은 미리 하세요.","‘도구’ 탭에서 인원별 경비를 미리 계산해 보세요."] },
+ { id:"$4", c:"money", t:"현금과 간편결제를 함께 준비해요", s:"시장·소규모 가게는 현금이 편할 수 있어요", d:["대부분 카드와 간편결제가 되지만 전통시장과 일부 노점은 현금이나 계좌이체를 선호해요.","섬이나 산간 지역은 ATM이 적을 수 있어요. 현금을 조금 챙기세요.","가격표가 없으면 주문 전에 가격을 물어보는 게 좋아요."] },
+ { id:"a1", c:"app", t:"여행 필수 앱을 설치해요", s:"지도, 택시, 기차, 숙소 예약 앱", d:["지도: 네이버지도, 카카오맵, 티맵(내비게이션)이 국내 길 찾기에 정확해요.","택시: 카카오T 같은 앱으로 호출하면 지방에서도 편해요. 지역에 따라 호출이 어려운 곳도 있어요.","기차는 코레일톡과 SRT, 버스는 고속버스 통합 앱이 편해요."] },
+ { id:"a2", c:"app", t:"맛집은 지도 리뷰와 현지 정보를 함께 봐요", s:"웨이팅과 휴무일을 미리 확인하세요", d:["인기 식당은 대기나 예약이 필수인 곳이 있어요. 캐치테이블, 네이버 예약 같은 앱을 확인하세요.","휴무일과 브레이크타임이 있는 가게가 많아요. 방문 전에 전화나 앱으로 확인하세요.","관광지 근처 식당은 가격이 높을 수 있으니 리뷰와 가격표를 함께 보세요."] },
+ { id:"a3", c:"app", t:"산간·섬에서는 통신이 약할 수 있어요", s:"지도를 미리 저장해 두세요", d:["깊은 산이나 일부 섬 지역은 신호가 약해요. 지도 앱에서 오프라인 지도를 내려받아 두세요.","등산 앱이나 지도에 경로를 저장해 두면 길을 잃을 위험이 줄어요.","보조배터리를 챙기세요. 추운 날씨에는 배터리가 빨리 닳아요."] },
+ { id:"j1", c:"jeju", t:"제주는 렌터카를 일찍 예약해요", s:"성수기에는 차량이 모자라요", d:["제주는 대중교통이 닿지 않는 곳이 많아 렌터카가 편해요. 성수기에는 일찍 마감돼요.","보험 보장 범위와 자기부담금을 확인하세요. 자차 보험에 가입해 두면 안심이에요.","일부 도로는 좁고 해안도로는 바람이 강해요. 천천히 운전하세요."] },
+ { id:"j2", c:"jeju", t:"제주 날씨는 변덕스러워요", s:"우산과 겉옷을 챙기세요", d:["제주는 바람과 비가 잦고, 한라산과 해안의 날씨가 다를 수 있어요.","항공편은 강풍이나 안개로 지연되거나 결항될 수 있어요. 일정에 여유를 두세요.","실외 일정이 많다면 날씨가 나쁠 때 갈 실내 장소(박물관, 카페)도 준비하세요."] },
+ { id:"j3", c:"jeju", t:"섬 여행은 배편과 기상을 확인해요", s:"날씨에 따라 출항이 취소될 수 있어요", d:["울릉도, 독도, 완도 등 섬 여행은 풍랑주의보에 배가 뜨지 않을 수 있어요.","출발 전날 운항 정보를 다시 확인하고, 일정에 예비일을 두면 좋아요.","멀미가 심하다면 미리 멀미약을 먹고, 배 안에서는 멀리 바라보세요."] },
+ { id:"w1", c:"season", t:"봄·가을은 단풍과 꽃 시기를 맞춰요", s:"개화·단풍 시기는 해마다 달라요", d:["벚꽃과 단풍은 해마다 시기가 조금씩 달라요. 출발 전에 개화·단풍 예보를 확인하세요.","절정 시기의 주말은 매우 붐벼요. 평일이나 이른 아침이 쾌적해요.","일교차가 크니 겹쳐 입을 옷을 챙기세요."] },
+ { id:"w2", c:"season", t:"여름은 장마와 폭염을 대비해요", s:"실내 대체 일정과 수분 보충이 중요해요", d:["장마철에는 갑자기 비가 와요. 우산과 여벌 옷을 준비하고 계곡·해변은 안전 안내를 따르세요.","폭염에는 한낮의 야외 활동을 줄이고 물을 자주 마시세요.","해수욕장은 운영 기간과 시간이 정해져 있어요. 안전 요원이 있는 구역에서 물놀이하세요."] },
+ { id:"w3", c:"season", t:"겨울은 눈길과 결빙을 조심해요", s:"자동차는 체인과 타이어를 점검하세요", d:["눈이 오는 지역을 운전한다면 겨울용 타이어나 체인을 준비하세요.","강원 산간은 도로가 얼기 쉬워요. 출발 전 도로 통제 정보를 확인하세요.","일몰이 빨라요. 해가 지기 전에 숙소에 도착하도록 일정을 짜세요."] },
+ { id:"x1", c:"safe", t:"긴급·관광 안내 번호를 저장해요", s:"119 소방·구급, 112 경찰, 1330 관광 안내", d:["응급 상황은 119, 범죄와 사고는 112로 연락하세요.","1330 관광 안내 전화는 여행 정보와 불편 신고에 도움을 받을 수 있어요.","등산 중에는 조난 위치를 알려야 하니 주변 표지판의 번호를 확인하세요."] },
+ { id:"x2", c:"safe", t:"등산은 입산 시간과 통제를 지켜요", s:"국립공원은 안내를 확인하세요", d:["국립공원은 날씨와 계절에 따라 입산이 통제될 수 있어요. 출발 전에 공식 안내를 확인하세요.","일몰 전에 하산할 수 있게 시간 계획을 세우세요.","물, 간식, 방풍 겉옷, 헤드랜턴을 챙기세요. 혼자 산행은 피하는 게 좋아요."] },
+ { id:"x3", c:"safe", t:"사찰과 문화재는 예절을 지켜요", s:"조용히, 만지지 말고, 안내를 따라요", d:["사찰에서는 큰 소리를 내지 않고, 법당에 들어갈 때는 신발을 벗어요.","문화재는 만지거나 기대지 마세요. 촬영 가능 여부를 안내문으로 확인하세요.","템플스테이를 하려면 예약과 복장, 프로그램 시간을 미리 확인하세요."] },
+ { id:"x4", c:"safe", t:"쓰레기는 되가져가요", s:"해변·계곡·산에서는 흔적을 남기지 마세요", d:["계곡과 해변, 산에서는 쓰레기를 되가져가는 게 기본이에요.","지역마다 분리배출 규칙이 달라요. 숙소의 안내를 따르세요.","취사와 야영은 허용된 곳에서만 하세요. 산불 위험 시기에는 화기 사용이 금지돼요."] }
+];
+
+/* ───────── 저장소 ───────── */
+let S = { stamps:[], saved:[], checks:{} };
+try { const s = JSON.parse(localStorage.getItem("gounil.v1") || "null"); if (s) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem("gounil.v1", JSON.stringify(S)); } catch (e) {} };
+const has = (a, id) => a.includes(id);
+const toggle = (a, id) => { const i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.push(id); };
+
+/* ───────── 꿀팁 ───────── */
+let cat = "all", query = "";
+$("chips").innerHTML = CATS.map(c => `<button class="chip ${c[0] === "all" ? "on" : ""}" data-c="${c[0]}">${c[1]}</button>`).join("");
+const lastOpen = new Set();
+function tipHTML(t) {
+  const done = has(S.stamps, t.id), sv = has(S.saved, t.id);
+  return `<details class="tip" data-id="${esc(t.id)}" ${lastOpen.has(t.id) ? "open" : ""}>
+    <summary><div class="ct">${esc(CN[t.c])}</div><div class="tt">${esc(t.t)}</div><div class="ss">${esc(t.s)}</div>
+      <button class="fav ${sv ? "on" : ""}" data-save="${esc(t.id)}" aria-label="저장">${sv ? "★" : "☆"}</button></summary>
+    ${done ? `<div class="seal">確認</div>` : ""}
+    <div class="body"><ul>${t.d.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <button class="stampbtn ${done ? "done" : ""}" data-stamp="${esc(t.id)}">${done ? "✔ 읽었어요" : "읽었어요 (도장 찍기)"}</button></div>
+  </details>`;
+}
+function renderTips() {
+  const q = query.trim().toLowerCase();
+  const list = TIPS.filter(t => (cat === "all" || t.c === cat) && (!q || (t.t + t.s + t.d.join(" ")).toLowerCase().includes(q)));
+  $("list").innerHTML = list.length ? list.map(tipHTML).join("") : `<div class="empty">검색 결과가 없어요.<br>다른 단어로 찾아 보세요.</div>`;
+}
+function renderSaved() {
+  const list = TIPS.filter(t => has(S.saved, t.id));
+  $("savedList").innerHTML = list.length ? list.map(tipHTML).join("") : `<div class="empty">☆를 눌러 저장한 꿀팁이 여기에 모여요.</div>`;
+}
+function progress() {
+  const n = S.stamps.length, tot = TIPS.length;
+  $("pbar").style.width = (n / tot * 100) + "%"; $("ptxt").textContent = `읽은 꿀팁 ${n} / ${tot}` + (n === tot ? "  ·  준비 완료" : "");
+}
+function clickHandler(e) {
+  const sv = e.target.closest("[data-save]"), st = e.target.closest("[data-stamp]");
+  if (!sv && !st) return;
+  if (sv) { e.preventDefault(); toggle(S.saved, sv.dataset.save); }
+  else toggle(S.stamps, st.dataset.stamp);
+  save(); progress(); renderTips(); renderSaved();
+}
+function trackOpen(e) { const d = e.target.closest && e.target.closest("details.tip"); if (!d) return; if (d.open) lastOpen.add(d.dataset.id); else lastOpen.delete(d.dataset.id); }
+["list", "savedList"].forEach(id => { $(id).addEventListener("click", clickHandler); $(id).addEventListener("toggle", trackOpen, true); });
+$("chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; cat = b.dataset.c; document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === b)); renderTips(); };
+$("q").oninput = e => { query = e.target.value; renderTips(); };
+
+/* ───────── 여행지 ───────── */
+const DEST = [
+ ["서울", "경복궁", "조선의 법궁으로, 광화문에서 근정전으로 이어지는 중심 축이 웅장해요. 한복을 입고 가는 사람도 많아요.", "Gyeongbokgung Palace.jpg", "Janine Dupree", "CC BY 2.0", "봄 · 가을"],
+ ["서울", "창덕궁 후원", "자연 지형을 살려 가꾼 궁궐 정원으로, 유네스코 세계유산이에요. 해설 관람으로 둘러보는 곳이에요.", "Changdeokgung Huwon.jpg", "Rachel.zrq", "CC0", "가을 단풍철"],
+ ["서울", "북촌 한옥마을", "기와지붕이 이어진 골목에서 서울의 옛 정취를 느낄 수 있어요. 주민이 사는 곳이니 조용히 걸어 주세요.", "Bukchon Hanok Village 2.jpg", "Solène Huille", "CC BY-SA 4.0", "평일 오전"],
+ ["서울", "남산서울타워", "서울 전경을 내려다보는 대표 전망 명소예요. 해 질 녘부터 야경까지 보기 좋아요.", "Namsan Tower.jpg", "Café Bene", "CC BY-SA 3.0", "해 질 녘 · 밤"],
+ ["경기 수원", "수원 화성", "정조 때 쌓은 성곽으로, 성벽을 따라 걷는 코스가 좋아요. 유네스코 세계유산이에요.", "Suwon Hwaseong Fortress.jpg", "Imranmehmet", "CC BY-SA 3.0", "봄 · 가을 저녁"],
+ ["강원 속초·양양", "설악산", "웅장한 바위 봉우리와 계곡이 이어지는 국립공원이에요. 가을 단풍으로 특히 유명해요.", "Seoraksan.jpg", "Frankhöffner", "CC BY-SA 3.0", "가을 단풍철"],
+ ["경북 경주", "동궁과 월지", "신라 왕궁의 별궁 터로, 연못에 비친 야경이 아름다워요. 경주는 도시 전체가 박물관 같아요.", "Donggung Palace and Wolji Pond.jpg", "Md Reyazul Islam", "CC BY-SA 3.0", "해 질 녘 · 밤"],
+ ["부산", "감천문화마을", "산비탈을 따라 알록달록한 집들이 계단처럼 이어진 마을이에요. 골목 예술 작품을 찾아보는 재미가 있어요.", "Gamcheon Culture Village.jpg", "Bernard Gagnon", "CC0", "맑은 날 낮"],
+ ["부산", "해운대", "국내에서 가장 유명한 해수욕장 중 하나예요. 여름 물놀이와 겨울 바다 산책 모두 좋아요.", "Haeundae Beach, Busan.jpg", "Gregory Foster", "CC BY 2.0", "여름 · 일출"],
+ ["제주", "성산일출봉", "바다 위로 솟은 분화구 봉우리로, 정상에서 보는 일출이 유명해요. 유네스코 세계유산이에요.", "Seongsan Ilchulbong Peak.jpg", "Badara25.ba", "CC BY-SA 3.0", "일출 · 맑은 날"]
+];
+function renderDest() {
+  $("destList").innerHTML = DEST.map(d => {
+    const f = d[3], page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+    const src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=800";
+    return `<article class="dest"><div class="ph"><div class="nophoto">사진을 불러오는 중…</div>
+      <img src="${src}" alt="${esc(d[0] + " " + d[1])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.previousElementSibling.textContent='사진을 불러오지 못했어요 (인터넷 연결 확인)'" onload="this.previousElementSibling.style.display='none'">
+      <span class="reg">${esc(d[0])}</span></div>
+      <div class="dc"><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p>
+        <div class="best"><b>추천 시기</b>${esc(d[6])}</div>
+        <div class="cr">사진: ${esc(d[4])} · ${esc(d[5])} · <a href="${page}" target="_blank" rel="noopener">원본 보기</a></div></div></article>`;
+  }).join("");
+}
+
+/* ───────── 도구 ───────── */
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+function renderSplit() {
+  const np = Math.max(1, +$("np").value || 1), v = ["c1", "c2", "c3", "c4"].map(id => +$(id).value || 0), tot = v.reduce((a, b) => a + b, 0);
+  if (!tot) { $("splitres").textContent = "금액을 입력해 보세요."; return; }
+  $("splitres").innerHTML = `총 경비 <b>${won(tot)}</b> ÷ ${np}명<div class="big">1인당 약 ${won(Math.ceil(tot / np / 10) * 10)}</div>숙박 ${won(v[0] / np)} · 교통 ${won(v[1] / np)} · 식비 ${won(v[2] / np)} · 기타 ${won(v[3] / np)} (1인당)`;
+}
+["np", "c1", "c2", "c3", "c4"].forEach(id => $(id).addEventListener("input", renderSplit));
+function renderCar() {
+  const km = +$("km").value, eff = +$("eff").value, oil = +$("oil").value, toll = +$("toll").value || 0, n = Math.max(1, +$("ride").value || 1);
+  if (!km || !eff || !oil) { $("carres").textContent = "거리, 연비, 유가를 입력해 보세요."; return; }
+  const fuel = km / eff * oil, tot = fuel + toll;
+  $("carres").innerHTML = `연료비 <b>${won(fuel)}</b> + 통행료 <b>${won(toll)}</b><div class="big">총 약 ${won(tot)}</div>${n}명이 나누면 1인당 약 <b>${won(tot / n)}</b>`;
+}
+["km", "eff", "oil", "toll", "ride"].forEach(id => $(id).addEventListener("input", renderCar));
+const TM = [["서울 → 부산", "KTX·SRT 약 2시간 20분 ~ 2시간 40분"], ["서울 → 강릉", "KTX 약 2시간"], ["서울 → 전주", "KTX 약 1시간 40분 ~ 2시간"], ["서울 → 여수", "KTX 약 3시간 ~ 3시간 20분"],
+  ["서울 → 경주", "KTX 약 2시간 (신경주역에서 시내 이동 추가)"], ["서울 → 제주", "항공 약 1시간 10분"], ["서울 → 속초", "고속버스 약 2시간 30분 ~ 3시간"], ["서울 → 수원", "지하철·기차 약 30분 ~ 1시간"]];
+$("tmtab").innerHTML = TM.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+
+/* ───────── 체크리스트 ───────── */
+const CHECK = [["한 달 전", [["c1", "여행 지역과 일정 정하기"], ["c2", "숙소와 교통편 예약"], ["c3", "인기 식당·체험 예약이 필요한지 확인"], ["c4", "렌터카·배편 예약 (제주·섬)"], ["c5", "지역 혜택·할인 쿠폰 확인"]]],
+  ["일주일 전", [["c6", "날씨 예보와 개화·단풍 정보 확인"], ["c7", "운영 시간·휴무일 확인"], ["c8", "오프라인 지도 저장"], ["c9", "상비약과 개인 약 준비"], ["c10", "예약 내역을 한곳에 정리"], ["c11", "경비를 나눌 방식 정하기"]]],
+  ["출발 전날", [["c12", "보조배터리와 충전기"], ["c13", "신분증과 결제 수단"], ["c14", "계절에 맞는 옷과 우산"], ["c15", "자동차 점검과 주유 (자차)"], ["c16", "숙소 체크인 시간 확인"], ["c17", "집 정리 (가스·창문·전기)"]]],
+  ["출발 당일", [["c18", "예매한 표와 예약 확인 문자"], ["c19", "교통 정체를 피할 출발 시간 확인"], ["c20", "여행 일정과 긴급 연락처 공유"]]],
+  ["돌아와서", [["c21", "영수증과 경비 정산"], ["c22", "사진 백업"], ["c23", "다음 여행 후보 저장"]]]];
+function renderChecks() {
+  let tot = 0, done = 0;
+  $("checks").innerHTML = CHECK.map(([g, items]) => `<div class="grp"><h4>${g}</h4>${items.map(([id, t]) => { tot++; const d = !!S.checks[id]; if (d) done++;
+    return `<label class="ck ${d ? "done" : ""}"><input type="checkbox" data-ck="${id}" ${d ? "checked" : ""}><span>${t}</span></label>`; }).join("")}</div>`).join("");
+  $("cbar").style.width = (done / tot * 100) + "%"; $("ctxt").textContent = `${done} / ${tot} 완료` + (done === tot ? "  ·  준비 완료" : "");
+}
+$("checks").onchange = e => { const id = e.target.dataset.ck; if (!id) return; S.checks[id] = e.target.checked; save(); renderChecks(); };
+let cr = false;
+$("creset").onclick = () => { if (!cr) { cr = true; $("creset").textContent = "정말 초기화할까요? 한 번 더 누르세요"; setTimeout(() => { cr = false; $("creset").textContent = "체크 초기화"; }, 3000); return; } S.checks = {}; save(); cr = false; $("creset").textContent = "체크 초기화"; renderChecks(); };
+
+/* ───────── 탭 ───────── */
+function showView(v) {
+  ["tips", "dest", "tools", "check", "saved"].forEach(k => $("v-" + k).hidden = k !== v);
+  document.querySelectorAll("nav.bn button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "saved") renderSaved();
+  window.scrollTo({ top:0 });
+}
+document.querySelectorAll("nav.bn button").forEach(b => b.onclick = () => showView(b.dataset.v));
+
+renderTips(); renderChecks(); progress(); renderDest();
+</script>
+</body>
+</html>
