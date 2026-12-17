@@ -78,6 +78,10 @@
   .ph .reg { position:absolute; left:12px; top:12px; z-index:2; padding:4px 11px; border:1px solid var(--gold); background:rgba(14,16,19,.7); color:var(--gold2); font-size:.74rem; letter-spacing:.14em; }
   .dc { padding:14px 16px 14px; } .dc h3 { margin:0; font-family:var(--serif); font-size:1.12rem; color:var(--ivory); } .dc p { margin:6px 0 8px; font-size:.86rem; color:#cfc8b6; }
   .best { font-size:.78rem; color:var(--gold2); } .best b { color:var(--gold); font-weight:600; letter-spacing:.06em; margin-right:6px; }
+  .eat { margin:10px 0 4px; padding:10px 12px; border:1px solid #3a3426; background:rgba(201,164,92,.06); border-radius:3px; font-size:.82rem; color:#ddd6c5; }
+  .eat div + div { margin-top:6px; } .eat b { display:block; font-size:.7rem; letter-spacing:.1em; color:var(--gold); font-weight:600; margin-bottom:1px; }
+  .acts { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .abtn { padding:8px 12px; border:1px solid var(--gold); color:var(--gold2); text-decoration:none; font-size:.78rem; border-radius:2px; }
   .cr { font-size:.66rem; color:#707784; line-height:1.4; margin-top:10px; } .cr a { color:#8a93a1; }
   .link { color:var(--gold2); }
   footer { padding:8px 20px 26px; font-size:.72rem; color:#7b8290; text-align:center; line-height:1.7; }
@@ -128,8 +132,9 @@
   </section>
 
   <section id="v-dest" class="pad" hidden>
-    <h2 class="h">대표 여행지</h2>
-    <p class="sub">사진은 위키미디어 커먼즈의 자유 이용 사진이에요. 작가와 라이선스를 사진 아래에 표시했어요.</p>
+    <h2 class="h">지역별 여행지 · 맛집 · 카페</h2>
+    <p class="sub">지역을 골라 보세요. 사진은 위키미디어 커먼즈의 자유 이용 사진이에요. 맛집·카페는 지역 대표 음식과 카페 거리를 소개하고, 지도 검색 버튼으로 지금 영업 중인 곳을 찾아볼 수 있어요.</p>
+    <div class="chips" id="rchips"></div>
     <div id="destList"></div>
   </section>
 
@@ -183,7 +188,7 @@
 
 <nav class="bn">
   <button data-v="tips" class="on"><span>🏷️</span>꿀팁</button>
-  <button data-v="dest"><span>🏯</span>여행지</button>
+  <button data-v="dest"><span>🏯</span>지역·맛집</button>
   <button data-v="tools"><span>🧮</span>도구</button>
   <button data-v="check"><span>✅</span>체크리스트</button>
   <button data-v="saved"><span>⭐</span>저장함</button>
@@ -192,7 +197,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[m]));
-const CATS = [["all","전체"],["move","교통"],["stay","숙소"],["money","비용·혜택"],["app","앱·통신"],["jeju","제주·섬"],["season","계절·날씨"],["safe","안전·에티켓"]];
+const CATS = [["all","전체"],["move","교통"],["stay","숙소"],["money","비용·혜택"],["app","앱·통신"],["jeju","제주·섬"],["season","계절·날씨"],["food","맛집·카페"],["safe","안전·에티켓"]];
 const CN = Object.fromEntries(CATS);
 
 const TIPS = [
@@ -218,6 +223,10 @@ const TIPS = [
  { id:"w1", c:"season", t:"봄·가을은 단풍과 꽃 시기를 맞춰요", s:"개화·단풍 시기는 해마다 달라요", d:["벚꽃과 단풍은 해마다 시기가 조금씩 달라요. 출발 전에 개화·단풍 예보를 확인하세요.","절정 시기의 주말은 매우 붐벼요. 평일이나 이른 아침이 쾌적해요.","일교차가 크니 겹쳐 입을 옷을 챙기세요."] },
  { id:"w2", c:"season", t:"여름은 장마와 폭염을 대비해요", s:"실내 대체 일정과 수분 보충이 중요해요", d:["장마철에는 갑자기 비가 와요. 우산과 여벌 옷을 준비하고 계곡·해변은 안전 안내를 따르세요.","폭염에는 한낮의 야외 활동을 줄이고 물을 자주 마시세요.","해수욕장은 운영 기간과 시간이 정해져 있어요. 안전 요원이 있는 구역에서 물놀이하세요."] },
  { id:"w3", c:"season", t:"겨울은 눈길과 결빙을 조심해요", s:"자동차는 체인과 타이어를 점검하세요", d:["눈이 오는 지역을 운전한다면 겨울용 타이어나 체인을 준비하세요.","강원 산간은 도로가 얼기 쉬워요. 출발 전 도로 통제 정보를 확인하세요.","일몰이 빨라요. 해가 지기 전에 숙소에 도착하도록 일정을 짜세요."] },
+ { id:"f1", c:"food", t:"지역 향토 음식을 하나는 꼭 먹어요", s:"유명한 한 가지가 그 지역을 기억하게 해요", d:["전주는 비빔밥과 콩나물국밥, 강릉은 초당순두부, 부산은 돼지국밥과 밀면, 제주는 고기국수처럼 지역마다 대표 음식이 있어요.","관광지 바로 앞 식당보다 한두 블록 떨어진 곳이 가격과 맛이 나은 경우가 많아요.","‘여행지’ 탭에서 지역별 대표 음식을 확인해 보세요."] },
+ { id:"f2", c:"food", t:"맛집은 웨이팅과 휴무일을 확인해요", s:"브레이크타임과 라스트오더도 있어요", d:["인기 식당은 줄이 길어요. 네이버 예약, 캐치테이블 같은 앱의 원격 줄서기를 이용하면 시간을 아낄 수 있어요.","휴무일(보통 월·화)과 브레이크타임, 마지막 주문 시간을 방문 전에 확인하세요.","리뷰는 최근 것을 위주로 보고, 가격표와 사진을 함께 확인하세요."] },
+ { id:"f3", c:"food", t:"카페는 시간대를 골라요", s:"전망 카페는 해 질 녘이 가장 아름다워요", d:["바다나 호수 전망 카페는 오전이 한산하고 해 질 녘이 아름다워요. 주말 낮은 자리 잡기가 어려울 수 있어요.","한옥 카페, 정원 카페는 입장료나 음료 최소 주문이 있는 곳이 있어요.","지도 앱에서 ‘카페’를 검색하고 사진이 많은 곳, 영업 시간을 함께 보세요."] },
+ { id:"f4", c:"food", t:"전통시장 먹거리는 현금과 포장을 준비해요", s:"시장 음식은 구경하는 재미가 커요", d:["전통시장은 현금이나 계좌이체를 선호하는 가게가 있으니 소액 현금을 챙기세요.","여러 가게의 음식을 조금씩 사서 나눠 먹으면 다양하게 즐길 수 있어요.","쓰레기는 되가져가거나 지정된 곳에 버려 주세요."] },
  { id:"x1", c:"safe", t:"긴급·관광 안내 번호를 저장해요", s:"119 소방·구급, 112 경찰, 1330 관광 안내", d:["응급 상황은 119, 범죄와 사고는 112로 연락하세요.","1330 관광 안내 전화는 여행 정보와 불편 신고에 도움을 받을 수 있어요.","등산 중에는 조난 위치를 알려야 하니 주변 표지판의 번호를 확인하세요."] },
  { id:"x2", c:"safe", t:"등산은 입산 시간과 통제를 지켜요", s:"국립공원은 안내를 확인하세요", d:["국립공원은 날씨와 계절에 따라 입산이 통제될 수 있어요. 출발 전에 공식 안내를 확인하세요.","일몰 전에 하산할 수 있게 시간 계획을 세우세요.","물, 간식, 방풍 겉옷, 헤드랜턴을 챙기세요. 혼자 산행은 피하는 게 좋아요."] },
  { id:"x3", c:"safe", t:"사찰과 문화재는 예절을 지켜요", s:"조용히, 만지지 말고, 안내를 따라요", d:["사찰에서는 큰 소리를 내지 않고, 법당에 들어갈 때는 신발을 벗어요.","문화재는 만지거나 기대지 마세요. 촬영 가능 여부를 안내문으로 확인하세요.","템플스테이를 하려면 예약과 복장, 프로그램 시간을 미리 확인하세요."] },
@@ -271,30 +280,58 @@ $("chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return;
 $("q").oninput = e => { query = e.target.value; renderTips(); };
 
 /* ───────── 여행지 ───────── */
+const REGIONS = ["서울", "경기·인천", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "부산", "제주"];
+// [지역, 위치, 이름, 설명, 파일, 작가, 라이선스, 추천 시기, 대표 음식, 카페, 검색어]
 const DEST = [
- ["서울", "경복궁", "조선의 법궁으로, 광화문에서 근정전으로 이어지는 중심 축이 웅장해요. 한복을 입고 가는 사람도 많아요.", "Gyeongbokgung Palace.jpg", "Janine Dupree", "CC BY 2.0", "봄 · 가을"],
- ["서울", "창덕궁 후원", "자연 지형을 살려 가꾼 궁궐 정원으로, 유네스코 세계유산이에요. 해설 관람으로 둘러보는 곳이에요.", "Changdeokgung Huwon.jpg", "Rachel.zrq", "CC0", "가을 단풍철"],
- ["서울", "북촌 한옥마을", "기와지붕이 이어진 골목에서 서울의 옛 정취를 느낄 수 있어요. 주민이 사는 곳이니 조용히 걸어 주세요.", "Bukchon Hanok Village 2.jpg", "Solène Huille", "CC BY-SA 4.0", "평일 오전"],
- ["서울", "남산서울타워", "서울 전경을 내려다보는 대표 전망 명소예요. 해 질 녘부터 야경까지 보기 좋아요.", "Namsan Tower.jpg", "Café Bene", "CC BY-SA 3.0", "해 질 녘 · 밤"],
- ["경기 수원", "수원 화성", "정조 때 쌓은 성곽으로, 성벽을 따라 걷는 코스가 좋아요. 유네스코 세계유산이에요.", "Suwon Hwaseong Fortress.jpg", "Imranmehmet", "CC BY-SA 3.0", "봄 · 가을 저녁"],
- ["강원 속초·양양", "설악산", "웅장한 바위 봉우리와 계곡이 이어지는 국립공원이에요. 가을 단풍으로 특히 유명해요.", "Seoraksan.jpg", "Frankhöffner", "CC BY-SA 3.0", "가을 단풍철"],
- ["경북 경주", "동궁과 월지", "신라 왕궁의 별궁 터로, 연못에 비친 야경이 아름다워요. 경주는 도시 전체가 박물관 같아요.", "Donggung Palace and Wolji Pond.jpg", "Md Reyazul Islam", "CC BY-SA 3.0", "해 질 녘 · 밤"],
- ["부산", "감천문화마을", "산비탈을 따라 알록달록한 집들이 계단처럼 이어진 마을이에요. 골목 예술 작품을 찾아보는 재미가 있어요.", "Gamcheon Culture Village.jpg", "Bernard Gagnon", "CC0", "맑은 날 낮"],
- ["부산", "해운대", "국내에서 가장 유명한 해수욕장 중 하나예요. 여름 물놀이와 겨울 바다 산책 모두 좋아요.", "Haeundae Beach, Busan.jpg", "Gregory Foster", "CC BY 2.0", "여름 · 일출"],
- ["제주", "성산일출봉", "바다 위로 솟은 분화구 봉우리로, 정상에서 보는 일출이 유명해요. 유네스코 세계유산이에요.", "Seongsan Ilchulbong Peak.jpg", "Badara25.ba", "CC BY-SA 3.0", "일출 · 맑은 날"]
+ ["서울", "서울 종로", "경복궁", "조선의 법궁으로, 광화문에서 근정전으로 이어지는 중심 축이 웅장해요. 한복을 입고 가는 사람도 많아요.", "Gyeongbokgung Palace.jpg", "Janine Dupree", "CC BY 2.0", "봄 · 가을", "삼청동 수제비, 서촌 한식 골목, 토속 삼계탕", "서촌·삼청동 골목 카페, 한옥 개조 카페", "경복궁"],
+ ["서울", "서울 종로", "창덕궁 후원", "자연 지형을 살려 가꾼 궁궐 정원으로, 유네스코 세계유산이에요. 해설 관람으로 둘러보는 곳이에요.", "Changdeokgung Huwon.jpg", "Rachel.zrq", "CC0", "가을 단풍철", "광장시장 빈대떡·마약김밥·육회", "익선동 한옥 카페 거리", "창덕궁"],
+ ["서울", "서울 종로", "북촌 한옥마을", "기와지붕이 이어진 골목에서 서울의 옛 정취를 느낄 수 있어요. 주민이 사는 곳이니 조용히 걸어 주세요.", "Bukchon Hanok Village 2.jpg", "Solène Huille", "CC BY-SA 4.0", "평일 오전", "삼청동 수제비, 한정식, 전통 디저트", "북촌 한옥 찻집, 전통차 카페", "북촌한옥마을"],
+ ["서울", "서울 중구", "덕수궁", "고궁과 서양식 건물이 함께 있는 궁궐로, 돌담길 산책이 유명해요. 야간 개장 때 분위기가 좋아요.", "Deoksugung.jpg", "KoreanHistoryWriter", "CC BY-SA 3.0", "가을 · 야간 개장", "시청·명동 일대 설렁탕·곰탕·칼국수", "정동길 카페, 덕수궁 돌담길 카페", "덕수궁"],
+ ["서울", "서울 용산", "남산서울타워", "서울 전경을 내려다보는 대표 전망 명소예요. 해 질 녘부터 야경까지 보기 좋아요.", "Namsan Tower.jpg", "Café Bene", "CC BY-SA 3.0", "해 질 녘 · 밤", "남산 돈가스, 명동 칼국수·닭한마리", "남산 전망 카페, 해방촌 카페", "남산서울타워"],
+ ["경기·인천", "경기 수원", "수원 화성", "정조 때 쌓은 성곽으로, 성벽을 따라 걷는 코스가 좋아요. 유네스코 세계유산이에요.", "Suwon Hwaseong Fortress.jpg", "Imranmehmet", "CC BY-SA 3.0", "봄 · 가을 저녁", "수원 왕갈비, 수원 통닭거리", "행궁동 카페거리", "수원화성"],
+ ["경기·인천", "경기 파주", "임진각", "한반도 분단의 역사를 느낄 수 있는 평화 관광지예요. 주변에 평화누리공원과 전망대가 있어요.", "Imjingak.jpg", "螺钉", "CC BY-SA 3.0", "맑은 날 낮", "장단콩 두부 요리, 콩국수", "헤이리 예술마을·출판도시 카페", "임진각"],
+ ["경기·인천", "경기 용인", "한국민속촌", "조선 시대 마을을 재현한 곳으로, 전통 공연과 체험, 장터 먹거리를 즐길 수 있어요.", "Korean Folk Village.jpg", "Clément Chevallier", "CC BY-SA 4.0", "봄 · 가을", "민속촌 장터 국밥·전·막걸리", "용인 근교 전망 카페", "한국민속촌"],
+ ["경기·인천", "인천 중구", "인천 차이나타운", "짜장면의 발상지로 알려진 곳이에요. 붉은 패루와 중국풍 거리를 걸으며 먹거리를 즐겨요.", "Incheon Chinatown.jpg", "Riodamascus", "CC BY-SA 4.0", "주말 낮", "짜장면, 공갈빵, 화덕만두", "개항장 거리 카페, 신포동 카페", "인천차이나타운"],
+ ["강원", "강원 속초·양양", "설악산", "웅장한 바위 봉우리와 계곡이 이어지는 국립공원이에요. 가을 단풍으로 특히 유명해요.", "Seoraksan.jpg", "Frankhöffner", "CC BY-SA 3.0", "가을 단풍철", "속초 닭강정, 아바이순대, 오징어순대, 물회", "속초 바다 전망 카페, 영랑호 카페", "속초"],
+ ["강원", "강원 강릉", "경포대", "경포호와 동해가 가까이 있는 정자로, 호수 산책과 바다를 함께 즐길 수 있어요.", "Gyeongpodae.jpg", "Christophe95", "CC BY-SA 4.0", "봄 · 일출", "초당순두부, 강릉 물회, 회국수", "안목해변 커피거리, 경포 바다 카페", "강릉"],
+ ["강원", "강원 평창", "오대산", "숲길과 사찰(월정사)이 이어지는 국립공원이에요. 전나무 숲길 산책이 인기예요.", "Odaesan.jpg", "Lcarrion88", "CC BY-SA 4.0", "여름 · 가을", "산채정식, 황태해장국, 메밀 음식", "평창 숲속 카페, 대관령 카페", "평창"],
+ ["충북", "충북 충주", "충주호", "내륙 속 큰 호수로, 유람선과 호반 드라이브를 즐길 수 있어요. 충주 사과가 유명해요.", "Chungju Lake.jpg", "방창현겨울아찌", "CC BY-SA 3.0", "봄 · 가을", "올갱이국(충북 향토음식), 충주 사과 요리", "호수 전망 카페", "충주"],
+ ["충북", "충북 보은", "속리산", "법주사로 이어지는 숲길이 아름다운 국립공원이에요. 보은 대추가 특산물이에요.", "Songnisan.jpg", "bertconcepts (Flickr)", "CC BY 2.0", "가을 단풍철", "산채비빔밥, 보은 대추 음식", "법주사 인근 전통찻집", "보은"],
+ ["충남", "충남 공주", "공주 공산성", "백제의 도읍 웅진 시기의 산성으로, 성곽 길을 걸으며 금강을 내려다볼 수 있어요. 유네스코 세계유산이에요.", "Korea-Gongju-Gongsanseong-01.jpg", "Michael", "CC BY 2.0", "봄 · 가을", "공주 알밤 음식, 칼국수", "원도심 한옥·골목 카페", "공주"],
+ ["전북", "전북 전주", "전주 한옥마을", "700여 채의 한옥이 모인 마을이에요. 한복 체험과 길거리 먹거리, 전통 찻집이 많아요.", "Jeonju Hanok Maeul 02.jpg", "Bernard Gagnon", "CC0", "봄 · 가을", "전주비빔밥, 콩나물국밥, 막걸리 상차림", "한옥 전통찻집, 마을 골목 카페", "전주한옥마을"],
+ ["전남", "전남 순천", "순천만", "갈대밭과 갯벌이 이어지는 생태 명소로, 전망대에서 보는 풍경이 인상적이에요. 유네스코 세계유산이에요.", "Suncheon Bay Ecological Park.jpg", "Jakob Reichmann", "CC BY-SA 3.0", "가을 갈대철", "남도 한정식, 꼬막 요리(벌교·순천 일대)", "순천만 인근 전망 카페", "순천만"],
+ ["전남", "전남 담양", "죽녹원", "대나무 숲 산책로가 이어지는 곳이에요. 주변에 대나무 공예와 먹거리가 많아요.", "Juknokwon.jpg", "Beatlehoon", "CC BY-SA 4.0", "여름 · 가을", "떡갈비, 대통밥, 담양 국수거리", "대나무 숲 카페, 메타세쿼이아길 카페", "담양"],
+ ["전남", "전남 보성", "보성 녹차밭", "산비탈을 따라 녹차밭이 층층이 펼쳐진 풍경으로 유명해요. 녹차 체험과 산책을 즐길 수 있어요.", "Boseong Green Tea Field.jpg", "Jakob Reichmann", "CC BY-SA 3.0", "봄 · 초여름", "녹차 음식, 벌교 꼬막정식", "녹차밭 전망 카페, 녹차 라떼·아이스크림", "보성"],
+ ["경북", "경북 경주", "불국사", "신라 불교 문화를 대표하는 사찰로, 유네스코 세계유산이에요. 석굴암과 함께 둘러보면 좋아요.", "Bulguksa.jpg", "螺钉", "CC BY-SA 3.0", "봄 · 가을", "경주 쌈밥 정식, 황남빵, 찰보리빵", "황리단길 카페, 한옥 카페", "경주"],
+ ["경북", "경북 경주", "동궁과 월지", "신라 왕궁의 별궁 터로, 연못에 비친 야경이 아름다워요. 경주는 도시 전체가 박물관 같아요.", "Donggung Palace and Wolji Pond.jpg", "Md Reyazul Islam", "CC BY-SA 3.0", "해 질 녘 · 밤", "경주 한정식, 황남빵, 교리김밥", "황리단길 카페, 대릉원 인근 카페", "경주 동궁과월지"],
+ ["경남", "경남 합천", "해인사", "팔만대장경을 보관한 사찰로, 가야산 자락에 있어요. 유네스코 세계유산이에요.", "Haeinsa Temple.jpg", "Lcarrion88", "CC BY-SA 3.0", "가을 단풍철", "합천 돼지국밥, 산채 사찰음식", "가야산 인근 전통찻집", "합천"],
+ ["경남", "경남·전남·전북 지리산", "지리산", "한반도 남부의 큰 산으로, 능선 종주와 계곡이 이름나 있어요. 등산 전 입산 정보를 꼭 확인하세요.", "Jirisan.jpg", "Olga Lipunova", "CC BY-SA 3.0", "여름 · 가을", "산채정식, 구례 다슬기수제비, 약초 백숙", "구례·하동 섬진강변 카페", "지리산"],
+ ["부산", "부산 사하", "감천문화마을", "산비탈을 따라 알록달록한 집들이 계단처럼 이어진 마을이에요. 골목 예술 작품을 찾아보는 재미가 있어요.", "Gamcheon Culture Village.jpg", "Bernard Gagnon", "CC0", "맑은 날 낮", "돼지국밥, 씨앗호떡, 부산 어묵", "감천 마을 전망 카페", "감천문화마을"],
+ ["부산", "부산 해운대", "해운대", "국내에서 가장 유명한 해수욕장 중 하나예요. 여름 물놀이와 겨울 바다 산책 모두 좋아요.", "Haeundae Beach, Busan.jpg", "Gregory Foster", "CC BY 2.0", "여름 · 일출", "복국, 해운대 시장 먹거리, 밀면", "달맞이길 카페거리, 오션뷰 카페", "해운대"],
+ ["부산", "부산 영도", "태종대", "절벽과 바다가 이어지는 해안 절경이에요. 순환 산책로를 따라 걸을 수 있어요.", "Taejongdae.jpg", "螺钉", "CC BY-SA 3.0", "맑은 날 낮", "영도 해산물(멍게·해삼), 부산 밀면", "영도 해안 카페, 흰여울문화마을 카페", "태종대"],
+ ["제주", "제주 서귀포", "성산일출봉", "바다 위로 솟은 분화구 봉우리로, 정상에서 보는 일출이 유명해요. 유네스코 세계유산이에요.", "Seongsan Ilchulbong Peak.jpg", "Badara25.ba", "CC BY-SA 3.0", "일출 · 맑은 날", "흑돼지, 고기국수, 성게미역국, 해녀 해산물", "성산·섭지코지 오션뷰 카페", "성산일출봉"]
 ];
-function renderDest() {
-  $("destList").innerHTML = DEST.map(d => {
-    const f = d[3], page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
-    const src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=800";
-    return `<article class="dest"><div class="ph"><div class="nophoto">사진을 불러오는 중…</div>
-      <img src="${src}" alt="${esc(d[0] + " " + d[1])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.previousElementSibling.textContent='사진을 불러오지 못했어요 (인터넷 연결 확인)'" onload="this.previousElementSibling.style.display='none'">
-      <span class="reg">${esc(d[0])}</span></div>
-      <div class="dc"><h3>${esc(d[1])}</h3><p>${esc(d[2])}</p>
-        <div class="best"><b>추천 시기</b>${esc(d[6])}</div>
-        <div class="cr">사진: ${esc(d[4])} · ${esc(d[5])} · <a href="${page}" target="_blank" rel="noopener">원본 보기</a></div></div></article>`;
-  }).join("");
+let region = "전체";
+function renderRegionChips() {
+  $("rchips").innerHTML = ["전체", ...REGIONS].map(r => `<button class="chip ${r === region ? "on" : ""}" data-r="${r}">${r}</button>`).join("");
 }
+function renderDest() {
+  const list = DEST.filter(d => region === "전체" || d[0] === region);
+  $("destList").innerHTML = list.map(d => {
+    const f = d[4], page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(f.replace(/ /g, "_"));
+    const src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=800";
+    const map = k => "https://map.naver.com/p/search/" + encodeURIComponent(d[10] + " " + k);
+    return `<article class="dest"><div class="ph"><div class="nophoto">사진을 불러오는 중…</div>
+      <img src="${src}" alt="${esc(d[1] + " " + d[2])}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.previousElementSibling.textContent='사진을 불러오지 못했어요 (인터넷 연결 확인)'" onload="this.previousElementSibling.style.display='none'">
+      <span class="reg">${esc(d[1])}</span></div>
+      <div class="dc"><h3>${esc(d[2])}</h3><p>${esc(d[3])}</p>
+        <div class="best"><b>추천 시기</b>${esc(d[7])}</div>
+        <div class="eat"><div><b>🍽 대표 음식</b>${esc(d[8])}</div><div><b>☕ 카페</b>${esc(d[9])}</div></div>
+        <div class="acts"><a class="abtn" href="${map("맛집")}" target="_blank" rel="noopener">맛집 지도에서 찾기</a><a class="abtn" href="${map("카페")}" target="_blank" rel="noopener">카페 지도에서 찾기</a></div>
+        <div class="cr">사진: ${esc(d[5])} · ${esc(d[6])} · <a href="${page}" target="_blank" rel="noopener">원본 보기</a></div></div></article>`;
+  }).join("") || `<div class="empty">이 지역의 여행지가 없어요.</div>`;
+}
+$("rchips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; region = b.dataset.r; renderRegionChips(); renderDest(); };
 
 /* ───────── 도구 ───────── */
 const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
@@ -340,7 +377,7 @@ function showView(v) {
 }
 document.querySelectorAll("nav.bn button").forEach(b => b.onclick = () => showView(b.dataset.v));
 
-renderTips(); renderChecks(); progress(); renderDest();
+renderTips(); renderChecks(); progress(); renderRegionChips(); renderDest();
 </script>
 </body>
 </html>
